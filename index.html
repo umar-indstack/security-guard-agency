@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ShieldGuard Security | Professional Guard Services</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --container: 1140px;
+  --pad: 32px;
+  --radius: 10px;
+  --navy: #1e3a5f;
+  --navy-light: #2d4a6f;
+  --bg: #f5f7fa;
+  --white: #ffffff;
+  --text: #1a2a3a;
+  --text-muted: #5a6b7c;
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { overflow-x: hidden; scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+img[src=""], img:not([src]) { opacity: 0; }
+
+.wrap { max-width: var(--container); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+.sec { padding-top: 72px; padding-bottom: 72px; }
+
+header { background: var(--white); box-shadow: 0 2px 16px rgba(30,58,95,0.08); position: sticky; top: 0; z-index: 1000; min-height: 64px; }
+header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 14px; padding-bottom: 14px; min-height: 64px; }
+.logo { font-size: 24px; font-weight: 800; color: var(--navy); text-decoration: none; }
+.logo:hover { color: var(--accent); }
+.nav { display: flex; align-items: center; gap: 6px; list-style: none; }
+.nav a { color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 15px; padding: 10px 14px; border-radius: 8px; transition: color 0.2s, background 0.2s; }
+.nav a:hover { color: var(--navy); background: var(--accent-soft); }
+.nav-mobile-cta { display: none; list-style: none; }
+.header-cta { flex-shrink: 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; background: var(--accent); color: var(--white); border: none; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+.btn:hover { background: var(--navy); transform: translateY(-1px); }
+.menu-btn { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; background: var(--bg); border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer; padding: 10px; }
+.menu-btn span { display: block; width: 20px; height: 2px; background: var(--text); transition: transform 0.2s, opacity 0.2s; }
+.menu-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn.active span:nth-child(2) { opacity: 0; }
+.menu-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%); color: var(--white); padding: 88px 0 80px; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.hero .tag { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 16px; }
+.hero h1 { font-size: clamp(38px, 5vw, 52px); font-weight: 800; line-height: 1.15; margin-bottom: 20px; }
+.hero p { font-size: 17px; opacity: 0.95; margin-bottom: 28px; line-height: 1.75; }
+.hero-img { border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+.hero-img img { width: 100%; height: 340px; object-fit: cover; }
+
+.services { background: var(--white); }
+.services h2 { font-size: clamp(32px, 4vw, 42px); font-weight: 800; color: var(--text); margin-bottom: 12px; text-align: center; }
+.services .sub { font-size: 17px; color: var(--text-muted); text-align: center; margin-bottom: 48px; }
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.svc-card { background: var(--bg); border: 1px solid #e2e8f0; border-radius: var(--radius); padding: 36px 28px; transition: border-color 0.2s, box-shadow 0.2s; overflow: hidden; }
+.svc-card:hover { border-color: var(--accent); box-shadow: 0 8px 28px rgba(37,99,235,0.1); }
+.svc-card .card-img { width: 100%; height: 160px; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; margin: -36px -28px 20px -28px; }
+.svc-card .icon { width: 56px; height: 56px; background: var(--accent-soft); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 20px; }
+.svc-card h3 { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+.svc-card p { font-size: 15px; color: var(--text-muted); line-height: 1.65; }
+.gallery { background: var(--white); padding: 72px 0; }
+.gallery h2 { font-size: clamp(28px, 4vw, 36px); font-weight: 800; color: var(--text); margin-bottom: 32px; text-align: center; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.gallery-grid img { width: 100%; height: 220px; object-fit: cover; border-radius: var(--radius); }
+.test-card .testimonial-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; margin-bottom: 16px; }
+
+.why { background: var(--bg); }
+.why h2 { font-size: clamp(32px, 4vw, 42px); font-weight: 800; color: var(--text); margin-bottom: 40px; text-align: center; }
+.why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.why-item { text-align: center; padding: 28px 20px; }
+.why-item .n { font-size: 36px; font-weight: 800; color: var(--accent); line-height: 1; margin-bottom: 8px; }
+.why-item .l { font-size: 15px; font-weight: 600; color: var(--text); }
+.why-item p { font-size: 14px; color: var(--text-muted); margin-top: 8px; line-height: 1.5; }
+
+.process { background: var(--white); }
+.process h2 { font-size: clamp(32px, 4vw, 42px); font-weight: 800; color: var(--text); margin-bottom: 12px; text-align: center; }
+.process .sub { font-size: 17px; color: var(--text-muted); text-align: center; margin-bottom: 48px; }
+.process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1000px; margin: 0 auto; }
+.process-step { text-align: center; position: relative; }
+.process-step::after { content: ''; position: absolute; top: 28px; right: -12px; width: 24px; height: 2px; background: #e2e8f0; }
+.process-step:last-child::after { display: none; }
+.process-num { width: 56px; height: 56px; background: var(--accent); color: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; margin: 0 auto 16px; }
+.process-step h3 { font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.process-step p { font-size: 14px; color: var(--text-muted); line-height: 1.55; }
+
+.industries { background: var(--bg); }
+.industries h2 { font-size: clamp(32px, 4vw, 42px); font-weight: 800; color: var(--text); margin-bottom: 40px; text-align: center; }
+.ind-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.ind-item { background: var(--white); padding: 24px 20px; border-radius: var(--radius); text-align: center; border: 1px solid #e2e8f0; }
+.ind-item .ico { font-size: 28px; margin-bottom: 10px; }
+.ind-item strong { font-size: 15px; color: var(--text); }
+
+.testimonials { background: var(--white); }
+.testimonials h2 { font-size: clamp(32px, 4vw, 42px); font-weight: 800; color: var(--text); margin-bottom: 12px; text-align: center; }
+.testimonials .sub { font-size: 17px; color: var(--text-muted); text-align: center; margin-bottom: 40px; }
+.test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.test-card { background: var(--bg); padding: 32px 28px; border-radius: var(--radius); border: 1px solid #e2e8f0; }
+.test-card .quote { font-size: 15px; color: var(--text); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+.test-card .name { font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.test-card .role { font-size: 14px; color: var(--text-muted); }
+
+.faq { background: var(--bg); }
+.faq h2 { font-size: clamp(32px, 4vw, 42px); font-weight: 800; color: var(--text); margin-bottom: 40px; text-align: center; }
+.faq-list { max-width: 720px; margin: 0 auto; }
+.faq-item { background: var(--white); margin-bottom: 12px; border-radius: var(--radius); border: 1px solid #e2e8f0; overflow: hidden; }
+.faq-item h4 { font-size: 16px; font-weight: 600; color: var(--text); padding: 18px 22px; margin: 0; }
+.faq-item p { font-size: 15px; color: var(--text-muted); line-height: 1.65; padding: 0 22px 18px; margin: 0; }
+
+.cta-sec { background: var(--accent); color: var(--white); padding: 72px 0; text-align: center; }
+.cta-sec h2 { font-size: clamp(32px, 4vw, 42px); font-weight: 800; margin-bottom: 14px; }
+.cta-sec p { font-size: 17px; opacity: 0.95; margin-bottom: 24px; }
+.cta-sec .btn { background: var(--white); color: var(--accent); }
+.cta-sec .btn:hover { background: var(--accent-soft); color: var(--navy); }
+.cta-sec a[href^="tel"] { color: var(--white); text-decoration: underline; font-size: 18px; font-weight: 600; margin-top: 16px; display: inline-block; }
+
+footer { background: var(--navy); color: var(--white); padding: 56px 0 24px; }
+.footer .wrap { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+.footer .logo { color: var(--white); font-size: 22px; }
+.footer p, .footer a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 15px; line-height: 1.75; display: block; margin-bottom: 10px; }
+.footer a:hover { color: var(--accent-soft); }
+.footer h4 { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 18px; }
+.footer .copy { text-align: center; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 13px; color: rgba(255,255,255,0.6); }
+
+@media (max-width: 1024px) {
+  .hero .wrap { grid-template-columns: 1fr; text-align: center; }
+  .hero-img { max-width: 500px; margin: 0 auto; }
+  .svc-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: repeat(2, 1fr); }
+  .process-step::after { display: none; }
+  .ind-grid { grid-template-columns: repeat(2, 1fr); }
+  .test-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer .wrap { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  :root { --pad: 20px; }
+  .nav { position: fixed; top: 0; left: -100%; width: min(300px, 85vw); height: 100vh; background: var(--white); flex-direction: column; align-items: stretch; padding: 80px 24px 24px; gap: 8px; transition: left 0.3s; z-index: 999; box-shadow: 4px 0 24px rgba(0,0,0,0.1); }
+  .nav.active { left: 0; }
+  .nav a { padding: 14px 16px; }
+  .nav-mobile-cta { display: block; margin-top: 16px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
+  .nav-mobile-cta .btn { width: 100%; }
+  .header-cta { display: none; }
+  .menu-btn { display: flex; }
+  .sec { padding-top: 56px; padding-bottom: 56px; }
+  .hero { padding: 72px 0 56px; }
+  .process-steps { grid-template-columns: 1fr; }
+  .ind-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .footer .wrap { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="#home" class="logo">ShieldGuard</a>
+    <ul class="nav" id="nav">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="nav-mobile-cta"><a class="btn" href="#contact">Get a Quote</a></li>
+    </ul>
+    <div class="header-cta"><a class="btn" href="#contact">Get a Quote</a></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div>
+        <p class="tag">Professional Security Guard Services</p>
+        <h1>Your Premises. Our Responsibility.</h1>
+        <p>Trained, licensed security personnel for commercial, residential, and event protection. 24/7 patrols, static guarding, and rapid response.</p>
+        <a class="btn" href="#services">Our Services</a>
+      </div>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=800&q=80" alt="Security guard">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec services" id="services">
+    <div class="wrap">
+      <h2>Our Services</h2>
+      <p class="sub">Flexible deployment for every security need.</p>
+      <div class="svc-grid">
+        <div class="svc-card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&q=80" alt="Security patrol">
+          <div class="icon">🚶</div>
+          <h3>Patrol &amp; Rounds</h3>
+          <p>Regular foot and vehicle patrols. Perimeter checks, access control, and incident reporting. Custom schedules to match your site.</p>
+        </div>
+        <div class="svc-card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80" alt="Lobby security">
+          <div class="icon">🏢</div>
+          <h3>Static Guarding</h3>
+          <p>Dedicated guards at gates, lobbies, and critical points. Reception, visitor logging, and round-the-clock presence.</p>
+        </div>
+        <div class="svc-card">
+          <img class="card-img" src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80" alt="Event security">
+          <div class="icon">🎪</div>
+          <h3>Event Security</h3>
+          <p>Crowd management, access control, and emergency response for corporate events, concerts, and public gatherings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gallery">
+    <div class="wrap">
+      <h2>ShieldGuard in Action</h2>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&q=80" alt="Security guard on duty">
+        <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600&q=80" alt="Corporate building security">
+        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80" alt="Event crowd management">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec process" id="process">
+    <div class="wrap">
+      <h2>How We Work</h2>
+      <p class="sub">From enquiry to deployment in four clear steps.</p>
+      <div class="process-steps">
+        <div class="process-step">
+          <div class="process-num">1</div>
+          <h3>Enquiry &amp; Site Visit</h3>
+          <p>You share site details, shift requirements, and risk level. We visit to assess access points and coverage.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-num">2</div>
+          <h3>Proposal</h3>
+          <p>We send a tailored quote: guard count, shifts, duties, and reporting. No hidden charges.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-num">3</div>
+          <h3>Deployment</h3>
+          <p>Licensed guards are assigned. Briefing on-site with your team. Uniforms, logs, and contact points in place.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-num">4</div>
+          <h3>Ongoing Support</h3>
+          <p>Supervisor visits, performance reviews, and 24/7 backup. We replace or add guards as needed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec industries">
+    <div class="wrap">
+      <h2>Industries We Serve</h2>
+      <div class="ind-grid">
+        <div class="ind-item"><div class="ico">🏢</div><strong>Corporate Offices</strong></div>
+        <div class="ind-item"><div class="ico">🛒</div><strong>Retail &amp; Malls</strong></div>
+        <div class="ind-item"><div class="ico">🏘️</div><strong>Residential Societies</strong></div>
+        <div class="ind-item"><div class="ico">🏭</div><strong>Manufacturing &amp; Warehouses</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec why" id="why">
+    <div class="wrap">
+      <h2>Why ShieldGuard</h2>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="n">500+</div>
+          <div class="l">Guards Deployed</div>
+          <p>Licensed, trained personnel across the region.</p>
+        </div>
+        <div class="why-item">
+          <div class="n">24/7</div>
+          <div class="l">Operations</div>
+          <p>Round-the-clock supervision and support.</p>
+        </div>
+        <div class="why-item">
+          <div class="n">15+</div>
+          <div class="l">Years Experience</div>
+          <p>Trusted by corporates, malls, and residential societies.</p>
+        </div>
+        <div class="why-item">
+          <div class="n">Fast</div>
+          <div class="l">Deployment</div>
+          <p>Quick mobilisation for new sites and events.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec testimonials">
+    <div class="wrap">
+      <h2>What Clients Say</h2>
+      <p class="sub">Trusted by corporates and communities across the region.</p>
+      <div class="test-grid">
+        <div class="test-card">
+          <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&q=80" alt="">
+          <p class="quote">"ShieldGuard took over our corporate campus security last year. Professional guards, clear reporting, and their supervisor visits give us real peace of mind."</p>
+          <div class="name">Rajesh M.</div>
+          <div class="role">Facilities Head, TechPark Ltd</div>
+        </div>
+        <div class="test-card">
+          <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop&q=80" alt="">
+          <p class="quote">"We use them for events and static guarding. Always on time, well turned out, and they handle crowd control without any fuss. Highly recommend."</p>
+          <div class="name">Priya S.</div>
+          <div class="role">Events Manager, Convention Centre</div>
+        </div>
+        <div class="test-card">
+          <img class="testimonial-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&h=120&fit=crop&q=80" alt="">
+          <p class="quote">"Our society has 400 units. ShieldGuard manages gate and patrol. Incidents have dropped and residents feel safer. Good value for the level of service."</p>
+          <div class="name">Amit K.</div>
+          <div class="role">RWA President, Green Valley Apartments</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec faq" id="faq">
+    <div class="wrap">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h4>Are your guards licensed and trained?</h4>
+          <p>Yes. All our security personnel hold valid licences as required by local regulations. They undergo training in access control, incident reporting, and basic first aid. We also provide site-specific briefings.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Can we get guards at short notice?</h4>
+          <p>We can often deploy within 24–48 hours for standard requirements. For large events or multiple sites, we recommend at least a week's notice so we can allocate the right number and brief the team.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Do you provide uniforms and equipment?</h4>
+          <p>Yes. Guards come in our standard uniform. We can provide torches, logbooks, and two-way radios where agreed. Client-specific dress or equipment can be discussed in the proposal.</p>
+        </div>
+        <div class="faq-item">
+          <h4>How is billing done?</h4>
+          <p>We bill monthly in advance. The quote includes guard count, shifts, and any agreed extras. Overtime and replacements are charged as per the contract. No hidden fees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-sec" id="contact">
+    <div class="wrap">
+      <h2>Request a Security Quote</h2>
+      <p>Tell us your site, hours, and requirements. We'll propose a tailored plan.</p>
+      <a class="btn" href="#contact">Get in Touch</a>
+      <a href="tel:+915551234567">+91 555 123 4567</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <a href="#home" class="logo">ShieldGuard</a>
+      <p>Professional security guard agency. Patrol, static guarding, and event security. Licensed, trained, reliable.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>📧 info@shieldguard.com</p>
+      <p>📞 +91 555 123 4567</p>
+    </div>
+    <div class="copy">&copy; 2026 ShieldGuard Security. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var menuBtn = document.getElementById('menuBtn');
+  var nav = document.getElementById('nav');
+  if (menuBtn && nav) {
+    function closeMenu() { menuBtn.classList.remove('active'); nav.classList.remove('active'); document.body.style.overflow = ''; }
+    menuBtn.addEventListener('click', function() {
+      menuBtn.classList.toggle('active');
+      nav.classList.toggle('active');
+      document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
+    });
+    nav.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', closeMenu); });
+  }
+});
+</script>
+</body>
+</html>
